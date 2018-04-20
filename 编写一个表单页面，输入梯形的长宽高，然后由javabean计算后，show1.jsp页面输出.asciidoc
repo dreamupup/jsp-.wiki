@@ -41,20 +41,28 @@ public class realmain {
 	
 
 }
-Input1.jsp
+input1.jsp
 <%@ page language="java" import="java.util.*" pageEncoding="gb2312"%>
 <%@ page import="Javabean.realmain" %>
 <body bgcolor=pink>
+  <jsp:useBean id="tixing" class="Javabean.realmain" scope="session"/>
     <jsp:useBean id="tixing" class="Javabean.realmain" scope="session"/>
-    <form>
+    <form action="show1.jsp" method="post">
         梯形上底  <input type="text" name="a"/><br>
         梯形下底  <input type="text" name="b"/><br>
         梯形高  <input type="text" name="h"/><br>   
         <input type="submit" value="计算面积"> 
     </form>
+    </body>
+show1.jsp
+<%@ page language="java" import="java.util.*" pageEncoding="gb2312"%>
+<%@ page import="Javabean.realmain" %>
+ <body bgcolor=green>
+<jsp:useBean id="tixing" class="Javabean.realmain" scope="session"/>
     <jsp:setProperty property="*" name="tixing"/>
-    当梯形的上底a,下底b,高h分别为  <jsp:getProperty property="a" name="tixing"/>
-      , <jsp:getProperty property="b" name="tixing"/>
-      , <jsp:getProperty property="h" name="tixing"/><br>
-      梯形的面积= <jsp:getProperty property="eare" name="tixing"/><br>
+    梯形上底=  <jsp:getProperty property="a" name="tixing"/><br>
+    梯形下底=  <jsp:getProperty property="b" name="tixing"/><br>
+    梯形高=  <jsp:getProperty property="h" name="tixing"/><br>
+    梯形面积=  <jsp:getProperty property="eare" name="tixing"/><br>
   </body>
+
